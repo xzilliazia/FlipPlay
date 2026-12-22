@@ -84,17 +84,18 @@ async function fetchMedia(endpoint, mediaKind, searchText, limit = MEDIA_LIMIT, 
 }
 
 /**
- * Fetch and cache a single Kitsu category list (anime, manga, light-novel, or drama).
+ * Fetch and cache a single Kitsu category list (anime, manga, light-novel, or drama) with optional search text.
  */
-export function fetchKitsuCategory(categoryKey, limit = CATEGORY_MEDIA_LIMIT) {
+export function fetchKitsuCategory(categoryKey, searchText = '', limit = CATEGORY_MEDIA_LIMIT) {
     const config = CATEGORY_REQUEST_CONFIG[categoryKey];
     if (!config) {
         return Promise.reject(new Error(`Unknown Kitsu category: ${categoryKey}.`));
     }
 
-    const cacheKey = `category:${categoryKey}:${limit}`;
+    const normalizedSearch = searchText.trim();
+    const cacheKey = `category:${categoryKey}:${limit}:${normalizedSearch}`;
     if (!mediaItemsRequests.has(cacheKey)) {
-        const request = fetchMedia(config.endpoint, config.mediaKind, '', limit, config.filters)
+        const request = fetchMedia(config.endpoint, config.mediaKind, normalizedSearch, limit, config.filters)
             .catch(error => {
                 mediaItemsRequests.delete(cacheKey);
                 throw error;

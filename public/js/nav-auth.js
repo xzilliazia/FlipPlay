@@ -47,7 +47,8 @@ function applyAuthNavigationState(userProfile) {
         element.textContent = userProfile.name;
     });
     document.querySelectorAll('[data-user-role]').forEach(element => {
-        element.textContent = userProfile.role;
+        element.textContent = isCreator ? userProfile.role : '';
+        element.classList.toggle('hidden', !isCreator);
     });
 }
 

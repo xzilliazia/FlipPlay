@@ -50,10 +50,10 @@
                 <span>Titles</span>
             </div>
             <a href="#vibe-grid" data-media-type="all" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Populer</a>
-            <a href="#kitsu-anime-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Anime list</a>
-            <a href="#kitsu-manga-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Manga list</a>
-            <a href="#kitsu-drama-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Drama list</a>
-            <a href="#kitsu-light-novel-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Light Novel list</a>
+            <a href="#kitsu-anime-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Anime</a>
+            <a href="#kitsu-manga-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Manga</a>
+            <a href="#kitsu-drama-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Drama</a>
+            <a href="#kitsu-light-novel-list" class="sidebar-link sidebar-child mb-1 block rounded-lg py-2 pl-9 pr-3 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 hover:text-black dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">Light Novel</a>
 
             <div class="mb-1 mt-5 flex items-center gap-2 px-3 py-2 text-sm font-bold">
                 <svg class="h-4 w-4 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8M12 8l4 4-4 4"></path></svg>
@@ -187,10 +187,10 @@
         <!-- KITSU CATALOG GRIDS -->
         @php
             $kitsuLists = [
-                ['key' => 'anime', 'title' => 'Anime list', 'subtitle' => 'Popular anime from Kitsu API.'],
-                ['key' => 'manga', 'title' => 'Manga list', 'subtitle' => 'Popular manga from Kitsu API.'],
-                ['key' => 'light-novel', 'title' => 'Light Novel list', 'subtitle' => 'Popular light novels from Kitsu API.'],
-                ['key' => 'drama', 'title' => 'Drama list', 'subtitle' => 'Popular drama titles from Kitsu API.'],
+                ['key' => 'anime', 'title' => 'Anime', 'subtitle' => 'Popular anime from Kitsu API.'],
+                ['key' => 'manga', 'title' => 'Manga', 'subtitle' => 'Popular manga from Kitsu API.'],
+                ['key' => 'light-novel', 'title' => 'Light Novel', 'subtitle' => 'Popular light novels from Kitsu API.'],
+                ['key' => 'drama', 'title' => 'Drama', 'subtitle' => 'Popular drama titles from Kitsu API.'],
             ];
         @endphp
         <section id="kitsu-catalog" class="scroll-mt-20 bg-white px-6 pb-12 text-blue-950 transition-colors dark:bg-[#171717] dark:text-white md:pb-14">
