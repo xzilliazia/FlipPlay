@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\candidate.json",
+    "sha256": "6015f081ae4e88df105d47541cdd33adfa553c4ddb5d024751291945986fa8ad",
+    "bytes": 8627
+  },
+  "artifact": {
+    "path": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.html",
+    "sha256": "af1e66a4f821eee77f07ac5bac1237fe24979d92122887bc4c90a4a821d747d7",
+    "bytes": 953116
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.finalize.json",
+    "summaryReceipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.finalize-summary.json",
+    "browserCheckReceipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-21T14:30:31.263Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.4.0. A previous check at 2026-12-21T14:30:31.263Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6671,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 11,
+      "routesOverSuggestedBends": 2,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "browser-get-home",
+            "from": "browser_ui",
+            "to": "web_controller",
+            "label": "GET /",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "client-public-auth",
+            "from": "rest_client",
+            "to": "auth_api",
+            "label": "POST /register, /login",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "point": [
+            740.2,
+            169
+          ]
+        },
+        {
+          "left": {
+            "id": "browser-get-home",
+            "from": "browser_ui",
+            "to": "web_controller",
+            "label": "GET /",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "client-collections",
+            "from": "rest_client",
+            "to": "collection_api",
+            "label": "GET/POST/DELETE collections",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "point": [
+            795.2,
+            169
+          ]
+        },
+        {
+          "left": {
+            "id": "browser-fetch-media",
+            "from": "browser_ui",
+            "to": "catalog_api",
+            "label": "GET /api/media",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "client-bearer-jwt",
+            "from": "rest_client",
+            "to": "jwt_auth",
+            "label": "Bearer JWT",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            220,
+            84
+          ]
+        },
+        {
+          "left": {
+            "id": "browser-fetch-media",
+            "from": "browser_ui",
+            "to": "catalog_api",
+            "label": "GET /api/media",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "jwt-token-store",
+            "from": "jwt_auth",
+            "to": "relational_db",
+            "label": "insert/verify jti",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            62,
+            566
+          ]
+        },
+        {
+          "left": {
+            "id": "browser-load-covers",
+            "from": "browser_ui",
+            "to": "public_disk",
+            "label": "GET /storage/media/*",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "client-public-auth",
+            "from": "rest_client",
+            "to": "auth_api",
+            "label": "POST /register, /login",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "point": [
+            740.2,
+            215
+          ]
+        },
+        {
+          "left": {
+            "id": "browser-load-covers",
+            "from": "browser_ui",
+            "to": "public_disk",
+            "label": "GET /storage/media/*",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "right": {
+            "id": "client-collections",
+            "from": "rest_client",
+            "to": "collection_api",
+            "label": "GET/POST/DELETE collections",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "point": [
+            786.2,
+            546
+          ]
+        },
+        {
+          "left": {
+            "id": "client-collections",
+            "from": "rest_client",
+            "to": "collection_api",
+            "label": "GET/POST/DELETE collections",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "auth-users-db",
+            "from": "auth_api",
+            "to": "relational_db",
+            "label": "users &amp; revoke jti",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            610.4,
+            546
+          ]
+        },
+        {
+          "left": {
+            "id": "client-collections",
+            "from": "rest_client",
+            "to": "collection_api",
+            "label": "GET/POST/DELETE collections",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "creator-media-db",
+            "from": "creator_api",
+            "to": "relational_db",
+            "label": "owner media CRUD",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "point": [
+            603.4,
+            546
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "auth-issue-jwt",
+            "from": "auth_api",
+            "to": "jwt_auth",
+            "label": "issue HS256 JWT",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "auth-users-db",
+            "from": "auth_api",
+            "to": "relational_db",
+            "label": "users &amp; revoke jti",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 6,
+          "stretch": 1.546
+        }
+      ],
+      "truncated": true
+    },
+    "hints": [
+      "jwt_auth has 4 relationships facing its right side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of jwt_auth.",
+      "browser_ui → web_controller crosses rest_client → auth_api: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "browser_ui → web_controller crosses rest_client → collection_api: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "browser_ui → catalog_api crosses rest_client → jwt_auth: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "browser_ui → catalog_api crosses jwt_auth → relational_db: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "browser_ui → public_disk crosses rest_client → auth_api: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "browser_ui → public_disk crosses rest_client → collection_api: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "rest_client → collection_api crosses auth_api → relational_db: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

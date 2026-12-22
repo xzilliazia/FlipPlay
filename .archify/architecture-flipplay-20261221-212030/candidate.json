@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FlipPlay System Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-flipplay-20261221-212030/flipplay.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "web_browse",
+        "label": "Web Browse Flow",
+        "focus": ["browser_ui", "web_controller", "catalog_api", "relational_db", "public_disk"],
+        "note": "Visitor loads Blade + ES modules and searches catalog via GET /api/media."
+      },
+      {
+        "id": "jwt_auth_flow",
+        "label": "JWT Auth & Revocation",
+        "focus": ["rest_client", "auth_api", "jwt_auth", "relational_db"],
+        "note": "HS256 token issuance, stateful api_tokens jti verification, and logout revocation."
+      },
+      {
+        "id": "creator_studio_flow",
+        "label": "Creator Studio & Uploads",
+        "focus": ["rest_client", "jwt_auth", "creator_api", "relational_db", "public_disk"],
+        "note": "role:creator gated media CRUD and cover image uploads to public disk."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser_ui",
+      "type": "frontend",
+      "label": "FlipPlay Web UI",
+      "sublabel": "home.blade.php + public/js",
+      "tag": "Tailwind v4 ES Modules",
+      "pos": [40, 220],
+      "size": [172, 72],
+      "explanation": "Landing page UI served at GET / (resources/views/home.blade.php:1-297). Runs native ES modules (public/js/main.js:1-13, hero-slideshow.js, vibe-grid.js, theme.js) with debounced search and localStorage dark-mode toggle. Consumes only GET /api/media via public/js/media-data.js:1-33."
+    },
+    {
+      "id": "rest_client",
+      "type": "external",
+      "label": "REST API Client",
+      "sublabel": "Bearer JWT consumer",
+      "tag": "JSON /api/*",
+      "pos": [940, 44],
+      "size": [156, 72],
+      "explanation": "External HTTP/API consumer (such as Postman or SPA/mobile clients allowed via config/cors.php:3-15) exercising Auth, User Collection, and Creator Studio endpoints documented in README.md:33-68."
+    },
+    {
+      "id": "web_controller",
+      "type": "backend",
+      "label": "Web Route",
+      "sublabel": "GET / -> home view",
+      "tag": "routes/web.php",
+      "pos": [310, 200],
+      "size": [128, 72],
+      "explanation": "Laravel web route closure (routes/web.php:5-7) rendering resources/views/home.blade.php alongside compiled Tailwind v4 CSS (src/input.css:1-201 -> public/css/output.css)."
+    },
+    {
+      "id": "catalog_api",
+      "type": "backend",
+      "label": "Catalog Read API",
+      "sublabel": "MediaController@index,show",
+      "tag": "Public GET /api/media",
+      "pos": [310, 400],
+      "size": [172, 72],
+      "explanation": "Public catalog endpoints (routes/api.php:12-13, app/Http/Controllers/Api/MediaController.php:17-46) supporting search (title LIKE) and media type filtering, returning MediaResource collections (app/Http/Resources/MediaResource.php:8-38)."
+    },
+    {
+      "id": "collection_api",
+      "type": "backend",
+      "label": "User Collection API",
+      "sublabel": "UserCollectionController",
+      "tag": "Public /api/users/*",
+      "pos": [975, 400],
+      "size": [185, 72],
+      "explanation": "Public endpoints (routes/api.php:15-18, app/Http/Controllers/Api/UserCollectionController.php:16-62) listing users and managing per-user media collections inside DB::transaction with row-level lockForUpdate() and 409 duplicate protection."
+    },
+    {
+      "id": "auth_api",
+      "type": "backend",
+      "label": "Auth API",
+      "sublabel": "AuthController",
+      "tag": "/api/register|login|me|logout",
+      "pos": [965, 200],
+      "size": [140, 72],
+      "explanation": "Handles public /api/register & /api/login (routes/api.php:10-11) and auth.jwt-protected /api/me & /api/logout (routes/api.php:20-23) in app/Http/Controllers/Api/AuthController.php:17-74, issuing JWTs and deleting active ApiToken rows on logout."
+    },
+    {
+      "id": "jwt_auth",
+      "type": "security",
+      "label": "JWT & Role Guard",
+      "sublabel": "AuthenticateJwt + EnsureRole + JwtTokenService",
+      "tag": "HS256 + role:creator",
+      "pos": [530, 196],
+      "size": [260, 80],
+      "explanation": "Custom stdlib HS256 JWT pipeline (bootstrap/app.php:16-21, app/Services/JwtTokenService.php:11-132) signed with APP_KEY (3600s TTL). AuthenticateJwt (10-25) verifies signature, expiry, and stateful jti in api_tokens; EnsureRole (9-19) enforces role:creator."
+    },
+    {
+      "id": "creator_api",
+      "type": "backend",
+      "label": "Creator Studio API",
+      "sublabel": "CreatorStudio + Media writes + MediaImage",
+      "tag": "Creator-owned CRUD",
+      "pos": [530, 400],
+      "size": [260, 72],
+      "explanation": "Protected by auth.jwt + role:creator (routes/api.php:25-32). Manages creator-owned media items (CreatorStudioController.php:9-29, MediaController.php:33-64) enforcing creator_user_id ownership, and uploads cover images (MediaImageController.php:13-29)."
+    },
+    {
+      "id": "relational_db",
+      "type": "database",
+      "label": "MySQL Database",
+      "sublabel": "users, media, media_user, api_tokens",
+      "tag": "Eloquent ORM",
+      "pos": [610, 580],
+      "size": [260, 80],
+      "explanation": "Primary relational store (config/database.php:20-182; MySQL 8+ runtime, SQLite :memory: tests). Holds User (app/Models/User.php:12-55), Media (app/Models/Media.php:9-42), media_user pivot, and stateful ApiToken (app/Models/ApiToken.php:8-31)."
+    },
+    {
+      "id": "public_disk",
+      "type": "database",
+      "label": "Public Disk Storage",
+      "sublabel": "storage/app/public/media/*",
+      "tag": "/storage symlink",
+      "pos": [40, 580],
+      "size": [185, 72],
+      "explanation": "Local public filesystem disk (config/filesystems.php:40-47). Stores creator-uploaded cover images under media/{user_id} via storePublicly and serves public URLs through public/storage (MediaImageController.php:19-25)."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Laravel 12 Application (bootstrap/app.php)",
+      "wraps": ["web_controller", "catalog_api", "collection_api", "auth_api", "jwt_auth", "creator_api"]
+    }
+  ],
+  "connections": [
+    { "id": "browser-get-home", "from": "browser_ui", "to": "web_controller", "label": "GET /" },
+    { "id": "browser-fetch-media", "from": "browser_ui", "to": "catalog_api", "label": "GET /api/media", "variant": "emphasis" },
+    { "id": "browser-load-covers", "from": "browser_ui", "to": "public_disk", "label": "GET /storage/media/*", "variant": "dashed" },
+    { "id": "client-public-auth", "from": "rest_client", "to": "auth_api", "label": "POST /register, /login" },
+    { "id": "client-collections", "from": "rest_client", "to": "collection_api", "label": "GET/POST/DELETE collections" },
+    { "id": "client-bearer-jwt", "from": "rest_client", "to": "jwt_auth", "label": "Bearer JWT", "variant": "security" },
+    { "id": "guard-to-auth-me", "from": "jwt_auth", "to": "auth_api", "label": "auth.jwt (/me, /logout)", "variant": "security" },
+    { "id": "guard-to-creator", "from": "jwt_auth", "to": "creator_api", "label": "auth.jwt + role:creator", "variant": "security" },
+    { "id": "auth-issue-jwt", "from": "auth_api", "to": "jwt_auth", "label": "issue HS256 JWT" },
+    { "id": "jwt-token-store", "from": "jwt_auth", "to": "relational_db", "label": "insert/verify jti", "variant": "security" },
+    { "id": "auth-users-db", "from": "auth_api", "to": "relational_db", "label": "users & revoke jti" },
+    { "id": "catalog-read-db", "from": "catalog_api", "to": "relational_db", "label": "query media", "variant": "emphasis" },
+    { "id": "collection-pivot-db", "from": "collection_api", "to": "relational_db", "label": "locked media_user tx" },
+    { "id": "creator-media-db", "from": "creator_api", "to": "relational_db", "label": "owner media CRUD" },
+    { "id": "creator-upload-disk", "from": "creator_api", "to": "public_disk", "label": "storePublicly cover" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Frontend vs API Surface",
+      "items": [
+        "GET / renders home.blade.php with Tailwind v4 CSS (src/input.css -> public/css/output.css) and native ES modules",
+        "Landing UI fetches only GET /api/media; Auth, Collection, and Creator routes serve external Bearer/REST clients"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Stateful JWT & Access Control",
+      "items": [
+        "Custom HS256 JwtTokenService signs with APP_KEY (3600s TTL) and validates active jti UUIDs in api_tokens",
+        "Creator writes require auth.jwt + role:creator; UserCollection routes (/api/users/*/collection) have no auth guard"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Persistence & Media Storage",
+      "items": [
+        "Eloquent ORM manages users, media, media_user (with lockForUpdate() pivot attach), and api_tokens",
+        "MediaImageController stores cover uploads (<= 2MB) to storage/app/public/media/{user_id}"
+      ]
+    }
+  ]
+}

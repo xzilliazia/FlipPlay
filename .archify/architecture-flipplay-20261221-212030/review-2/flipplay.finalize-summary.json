@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\candidate.json",
+    "sha256": "662cd5487d2f5739f698d2e07387db9f7a8f9126f9114494139dd1c2eb52fb1e",
+    "bytes": 9124
+  },
+  "artifact": {
+    "path": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.html",
+    "sha256": "58ea1f093cefe0829444ad39e7d0f6ac10d995fb18080a0527407aa1acf75b22",
+    "bytes": 951935
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\review-2\\flipplay.finalize.json",
+    "summaryReceipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\review-2\\flipplay.finalize-summary.json",
+    "browserCheckReceipt": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\review-2\\flipplay.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-21T14:30:31.263Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.4.0. A previous check at 2026-12-21T14:30:31.263Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4216,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "guard-to-auth-me",
+            "from": "jwt_auth",
+            "to": "auth_api",
+            "label": "auth.jwt (/me, /logout)",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "auth-users-db",
+            "from": "auth_api",
+            "to": "relational_db",
+            "label": "users &amp; revoke jti",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            894,
+            300
+          ],
+          "sharedNode": "auth_api"
+        },
+        {
+          "left": {
+            "id": "auth-issue-jwt",
+            "from": "auth_api",
+            "to": "jwt_auth",
+            "label": "issue HS256 JWT",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "auth-users-db",
+            "from": "auth_api",
+            "to": "relational_db",
+            "label": "users &amp; revoke jti",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            894,
+            243
+          ],
+          "sharedNode": "auth_api"
+        },
+        {
+          "left": {
+            "id": "catalog-read-db",
+            "from": "catalog_api",
+            "to": "relational_db",
+            "label": "query media",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "id": "creator-upload-disk",
+            "from": "creator_api",
+            "to": "public_disk",
+            "label": "storePublicly cover",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            396,
+            596
+          ]
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "jwt_auth → auth_api and auth_api → relational_db cross next to auth_api: move node jwt_auth or relational_db so the two reach auth_api from different sides (for example one level with it, one directly above or below it).",
+      "auth_api → jwt_auth and auth_api → relational_db cross next to auth_api: move node jwt_auth or relational_db so the two reach auth_api from different sides (for example one level with it, one directly above or below it).",
+      "catalog_api → relational_db crosses creator_api → public_disk: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

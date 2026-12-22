@@ -1,0 +1,336 @@
+{
+  "info": {
+    "_postman_id": "4394a7b3-19aa-4ac4-a88d-fd1086f9046a",
+    "name": "FlipPlay API",
+    "description": "Koleksi pengujian lengkap FlipPlay API (Modul 5 & 6): Public catalog, Register & Login JWT, proteksi Role (403 untuk user), Creator Studio CRUD, Upload gambar FormData, Logout, dan penolakan token setelah Logout (401).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "user_email", "value": "user@example.test" },
+    { "key": "creator_email", "value": "creator@example.test" },
+    { "key": "seeded_creator_email", "value": "creator@flipplay.test" },
+    { "key": "password", "value": "Password123!" },
+    { "key": "user_token", "value": "" },
+    { "key": "creator_token", "value": "" },
+    { "key": "media_id", "value": "" },
+    { "key": "upload_file", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Public media list",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/media"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(200);"] }
+      }]
+    },
+    {
+      "name": "Reject missing token (401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/me"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(401);"] }
+      }]
+    },
+    {
+      "name": "Register user",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"FlipPlay User\",\"email\":\"{{user_email}}\",\"password\":\"{{password}}\",\"password_confirmation\":\"{{password}}\"}"
+        },
+        "url": "{{base_url}}/api/register"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('registered with user role', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().user.role).to.eql('user');",
+            "});"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Login user",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{user_email}}\",\"password\":\"{{password}}\"}"
+        },
+        "url": "{{base_url}}/api/login"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('user login returns JWT', function () { pm.response.to.have.status(200); });",
+            "pm.collectionVariables.set('user_token', pm.response.json().token);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "User profile (/api/me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{user_token}}" }
+        ],
+        "url": "{{base_url}}/api/me"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(200);"] }
+      }]
+    },
+    {
+      "name": "Reject user from Creator Studio (403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{user_token}}" }
+        ],
+        "url": "{{base_url}}/api/creator/media"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(403);"] }
+      }]
+    },
+    {
+      "name": "Login seeded creator (creator@flipplay.test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{seeded_creator_email}}\",\"password\":\"{{password}}\"}"
+        },
+        "url": "{{base_url}}/api/login"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('seeded creator login succeeds', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().user.role).to.eql('creator');",
+            "});",
+            "pm.collectionVariables.set('creator_token', pm.response.json().token);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Register creator account (optional Tinker flow)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"FlipPlay Creator\",\"email\":\"{{creator_email}}\",\"password\":\"{{password}}\",\"password_confirmation\":\"{{password}}\"}"
+        },
+        "url": "{{base_url}}/api/register"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('creator starts as regular user', function () {",
+            "  pm.response.to.have.status(201);",
+            "  pm.expect(pm.response.json().user.role).to.eql('user');",
+            "});"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Login creator (optional Tinker flow)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{creator_email}}\",\"password\":\"{{password}}\"}"
+        },
+        "url": "{{base_url}}/api/login"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('creator login succeeds', function () { pm.response.to.have.status(200); });",
+            "pm.collectionVariables.set('creator_token', pm.response.json().token);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Creator media list",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+        ],
+        "url": "{{base_url}}/api/creator/media"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(200);"] }
+      }]
+    },
+    {
+      "name": "Create media",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Postman Demo\",\"type\":\"Anime\",\"year\":2025,\"score\":8.5,\"aura\":\"high-energy\",\"description\":\"Created from Postman\",\"genres\":[\"Action\"],\"author\":\"FlipPlay\"}"
+        },
+        "url": "{{base_url}}/api/creator/media"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('media created', function () { pm.response.to.have.status(201); });",
+            "pm.collectionVariables.set('media_id', pm.response.json().data.id);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Upload media image (FormData)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "image", "type": "file", "src": "{{upload_file}}" }]
+        },
+        "url": "{{base_url}}/api/creator/media/{{media_id}}/image"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('image uploaded and URL returned', function () {",
+            "  pm.response.to.have.status(200);",
+            "  pm.expect(pm.response.json().data.image).to.include('/storage/media/');",
+            "});"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "Update media",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"score\":9.1}" },
+        "url": "{{base_url}}/api/creator/media/{{media_id}}"
+      }
+    },
+    {
+      "name": "Delete media",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+        ],
+        "url": "{{base_url}}/api/creator/media/{{media_id}}"
+      }
+    },
+    {
+      "name": "Logout creator",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+        ],
+        "url": "{{base_url}}/api/logout"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.response.to.have.status(200);"] }
+      }]
+    },
+    {
+      "name": "Reject protected request after logout (401)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+        ],
+        "url": "{{base_url}}/api/creator/media"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('revoked token is rejected with 401', function () {",
+            "  pm.response.to.have.status(401);",
+            "});"
+          ]
+        }
+      }]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "762e1ba2-17ce-4bc5-a504-966ca93d3444",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\candidate.json",
+  "output": "E:\\Demo Web\\FlipPlay\\.archify\\architecture-flipplay-20261221-212030\\flipplay.html",
+  "specification": {
+    "sha256": "662cd5487d2f5739f698d2e07387db9f7a8f9126f9114494139dd1c2eb52fb1e",
+    "bytes": 9124
+  },
+  "artifact": {
+    "sha256": "58ea1f093cefe0829444ad39e7d0f6ac10d995fb18080a0527407aa1acf75b22",
+    "bytes": 951935
+  }
+}
